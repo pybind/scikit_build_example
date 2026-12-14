@@ -12,35 +12,15 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        platform: [ubuntu-latest]
         python-version: ["3.11", "3.13"]
 
-    runs-on: ${{ matrix.platform }}
-
-    # The setup-miniconda action needs this to activate miniconda
-    defaults:
-      run:
-        shell: "bash -l {0}"
+    runs-on: ubuntu-latest
 
     steps:
       - uses: actions/checkout@v7
-
-      - name: Get conda
-        uses: conda-incubator/setup-miniconda@v4.1.0
+      - uses: prefix-dev/rattler-build-action@1ca5f45832f419a46d1326ccc5861d7e14d67c44 # v0.2.39
         with:
-          python-version: ${{ matrix.python-version }}
-          channels: conda-forge
-
-      # conda-build is a conda plugin, so it must live in the base env next to
-      # conda itself (setup-miniconda activates a separate "test" env).
-      - name: Prepare
-        run: conda install -n base conda-build
-
-      - name: Build
-        run: conda build conda.recipe --python=${{ matrix.python-version }}
-
-      - name: Install
-        run: conda install --use-local scikit_build_example pytest
-
-      - name: Test
-        run: pytest tests
+          rattler-build-version: v0.81.0
+          recipe-path: recipe/recipe.yaml
+          build-args: --channel conda-forge --variant python=${{ matrix.python-version }}
+          artifact-name: conda-py${{ matrix.python-version }}
