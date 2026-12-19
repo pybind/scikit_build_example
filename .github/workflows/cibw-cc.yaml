@@ -54,7 +54,7 @@ jobs:
     - if: matrix.platform == 'android'
       run: pipx install patchelf
 
-    - uses: pypa/cibuildwheel@v4.3
+    - uses: pypa/cibuildwheel@v4.4
       env:
         CIBW_PLATFORM: ${{ matrix.platform }}
         CIBW_ARCHS: ${{ matrix.archs || 'auto' }}
