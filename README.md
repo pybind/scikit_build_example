@@ -4,7 +4,7 @@
 
 |      CI              | status |
 |----------------------|--------|
-| conda.recipe         | [![Conda Actions Status][actions-conda-badge]][actions-conda-link] |
+| recipe         | [![Conda Actions Status][actions-conda-badge]][actions-conda-link] |
 | pip builds           | [![Pip Actions Status][actions-pip-badge]][actions-pip-link] |
 
 
@@ -54,7 +54,7 @@ These files are also expected and highly recommended:
 There are also several completely optional directories:
 
 * `.github`: configuration for [Dependabot][] and [GitHub Actions][]
-* `conda.recipe`: Example recipe. Normally you should submit projects to conda-forge instead of building them yourself, but this is useful for testing the example.
+* `recipe`: Example recipe. Normally you should submit projects to conda-forge instead of building them yourself, but this is useful for testing the example.
 * `docs/`: Documentation
 * `tests/`: Tests go here
 

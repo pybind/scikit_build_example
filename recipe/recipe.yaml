@@ -1,0 +1,41 @@
+schema_version: 1
+
+package:
+  name: scikit_build_example
+  version: 0.0.1
+
+source:
+  path: ..
+
+build:
+  number: 0
+  script: python -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  build:
+    - ${{ compiler('cxx') }}
+    - cmake
+    - ninja
+  host:
+    - python ${{ python }}.*
+    - pip
+    - scikit-build-core >=0.11
+    - pybind11 >=3.0
+  run:
+    - python
+
+tests:
+  - script:
+      - python -m pytest tests
+    requirements:
+      run:
+        - pytest
+    files:
+      source:
+        - tests
+        - pyproject.toml
+
+about:
+  summary: An example project built with pybind11 and scikit-build-core.
+  license: MIT
+  license_file: LICENSE
